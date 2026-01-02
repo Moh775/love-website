@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb3c6, #ffc8dd);
+    color: #4a001f;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Lock Screen */
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffb3c6, #ffc8dd);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Header */
+header {
+    padding: 50px 20px;
+}
+header h1 {
+    font-size: 3em;
+    color: #9d0208;
+}
+
+/* Letter */
+.letter {
+    background: white;
+    margin: 20px auto;
+    padding: 25px;
+    max-width: 700px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    font-size: 1.1em;
+    line-height: 1.8;
+    min-height: 200px;
+}
+
+/* Counter */
+.counter {
+    font-size: 1.5em;
+    margin: 30px;
+    color: #6a040f;
+}
+
+/* Gallery */
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 30px;
+}
+.gallery img {
+    width: 180px;
+    height: 180px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Buttons */
+button {
+    background: #ff4d6d;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 30px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+button:hover { background: #c9184a; }
+
+footer {
+    margin: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h2 style="color:#9d0208;">This page is only for you ❤️</h2>
+    <input id="passwordInput" type="password" placeholder="Our secret 🤍"
+           style="padding:12px;border-radius:20px;border:none;margin:10px;">
+    <button onclick="checkPassword()">Unlock 🔓</button>
+    <p id="error" style="color:#6a040f;"></p>
+</div>
+
+<header>
+    <h1>To My Forever ❤️</h1>
+    <p>No distance. No time. Just us.</p>
+</header>
+
+<div class="letter" id="typedLetter"></div>
+
+<div class="counter" id="counter"></div>
+
+<div class="gallery">
+    <img src="photo1.jpg.jpeg">
+    <img src="photo2.jpg.jpeg">
+    <img src="photo3.jpg.jpeg">
+    <img src="photo4.jpg.jpeg">
+</div>
+
+<button onclick="showSecret()">Click if you miss me 💕</button>
+
+<footer>
+    Made with all my love, just for you 🌍❤️
+</footer>
+
+<audio autoplay loop muted>
+  <source src="music.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+
+
+<script>
+/* PASSWORD */
+function checkPassword() {
+    const correctPassword = "9102003"; // CHANGE THIS
+    const input = document.getElementById("passwordInput").value;
+    if (input === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+    } else {
+        document.getElementById("error").innerText =
+        "Wrong password 😢 try again my love";
+    }
+}
+
+/* TYPING LETTER */
+const text = `
+My love ❤️
+
+Distance can never make my heart forget you.
+Every day, no matter where we are, I feel you close to me.
+Your smile, your laugh, your voice… they live inside me even when you’re far away.
+
+Every morning I wake up grateful for you,
+every night I fall asleep dreaming of holding you again.
+Loving you isn’t just easy — it’s everything I’ve ever wanted.
+
+You are my safe place, my joy, my home.
+No matter how many miles separate us, my heart always finds you.
+
+I love you not because I have to,
+but because my heart chose you… and it will choose you forever.
+Forever yours ❤️
+`;
+
+let i = 0;
+function typeLetter() {
+    if (i < text.length) {
+        document.getElementById("typedLetter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeLetter, 40);
+    }
+}
+typeLetter();
+
+/* COUNTER */
+const startDate = new Date("2025-05-10"); // CHANGE DATE
+const days = Math.floor((new Date() - startDate) / (1000*60*60*24));
+document.getElementById("counter").innerHTML =
+`We've loved each other for <strong>${days}</strong> days 💞`;
+
+/* HEARTS */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+/* SECRET MESSAGE */
+function showSecret() {
+    alert("No matter where we are, you are always my home ❤️");
+}
+</script>
+
+</body>
+</html>
